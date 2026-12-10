@@ -1,0 +1,10 @@
+node_modules
+dist
+*.log
+.env
+*.sqlite
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea

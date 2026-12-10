@@ -1,0 +1,92 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  AVATAR_OPTIONS,
+  DEFAULT_CAMERA_VIEW,
+  INITIAL_LOAD_STATE,
+  SCENE_OPTIONS,
+} from '@/modules/character/constants/character';
+import { TalkingCharacter } from '@/modules/character/lib/talkingCharacter';
+import { LoadStatus } from '@/modules/character/types/character';
+import type {
+  LoadState,
+  UseTalkingCharacterOptions,
+  UseTalkingCharacterResult,
+} from '@/modules/character/types/character';
+import { getErrorMessage } from '@/modules/character/utils/getErrorMessage';
+
+/**
+ * Creates a 3D talking character inside the container and loads its model.
+ *
+ * The scene is created once per `avatar` and disposed on unmount or when `avatar` changes,
+ * so `avatar` should be a stable object, for example one of `CHARACTER_MODELS`.
+ *
+ * @param options.avatar - Model URL and its body, head and bone settings.
+ * @param options.cameraView - Initial camera framing. Later changes should go through
+ * `character.setView`, so the scene isn't recreated.
+ * @param options.onReady - Receives the character once the model is loaded,
+ * and `null` when it's disposed.
+ * @returns `containerRef` to attach to the scene container, and the model `loadState`.
+ *
+ * @example
+ * const { containerRef, loadState } = useTalkingCharacter({ avatar, onReady: setCharacter });
+ * return <div ref={containerRef} />;
+ */
+export function useTalkingCharacter({
+  avatar,
+  cameraView = DEFAULT_CAMERA_VIEW,
+  onReady,
+}: UseTalkingCharacterOptions): UseTalkingCharacterResult {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const initialCameraViewRef = useRef(cameraView);
+  const [loadState, setLoadState] = useState<LoadState>(INITIAL_LOAD_STATE);
+
+  useEffect(() => {
+    const container = containerRef.current;
+
+    if (!container) {
+      return;
+    }
+
+    let isDisposed = false;
+
+    const character = new TalkingCharacter(container, {
+      ...SCENE_OPTIONS,
+      cameraView: initialCameraViewRef.current,
+    });
+
+    character
+      .showAvatar({ ...AVATAR_OPTIONS, ...avatar }, (event) => {
+        if (!isDisposed && event.lengthComputable) {
+          setLoadState({
+            status: LoadStatus.Loading,
+            progress: Math.round((event.loaded / event.total) * 100),
+          });
+        }
+      })
+      .then(
+        () => {
+          if (isDisposed) {
+            return;
+          }
+
+          setLoadState({ status: LoadStatus.Ready });
+          onReady?.(character);
+        },
+        (error: unknown) => {
+          if (isDisposed) {
+            return;
+          }
+
+          setLoadState({ status: LoadStatus.Error, message: getErrorMessage(error) });
+        },
+      );
+
+    return () => {
+      isDisposed = true;
+      onReady?.(null);
+      character.dispose();
+    };
+  }, [avatar, onReady]);
+
+  return { containerRef, loadState };
+}
