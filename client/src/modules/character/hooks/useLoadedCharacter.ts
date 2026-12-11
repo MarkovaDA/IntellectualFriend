@@ -38,6 +38,7 @@ export function useLoadedCharacter({
   const containerRef = useRef<HTMLDivElement>(null);
   const initialCameraViewRef = useRef(cameraView);
   const [loadState, setLoadState] = useState<LoadState>(INITIAL_LOAD_STATE);
+  const [character, setCharacter] = useState<TalkingCharacter | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -48,12 +49,12 @@ export function useLoadedCharacter({
 
     let isDisposed = false;
 
-    const character = new TalkingCharacter(container, {
+    const nextCharacter = new TalkingCharacter(container, {
       ...SCENE_OPTIONS,
       cameraView: initialCameraViewRef.current,
     });
 
-    character
+    nextCharacter
       .showAvatar({ ...AVATAR_OPTIONS, ...avatar }, (event) => {
         if (!isDisposed && event.lengthComputable) {
           setLoadState({
@@ -69,7 +70,8 @@ export function useLoadedCharacter({
           }
 
           setLoadState({ status: LoadStatus.Ready });
-          onReady?.(character);
+          setCharacter(nextCharacter);
+          onReady?.(nextCharacter);
         },
         (error: unknown) => {
           if (isDisposed) {
@@ -85,10 +87,11 @@ export function useLoadedCharacter({
 
     return () => {
       isDisposed = true;
+      setCharacter(null);
       onReady?.(null);
-      character.dispose();
+      nextCharacter.dispose();
     };
   }, [avatar, onReady]);
 
-  return { containerRef, loadState };
+  return { containerRef, loadState, character };
 }

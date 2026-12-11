@@ -2,6 +2,7 @@ import type { Gesture, Mood } from '@/modules/character/lib/talkingCharacter';
 import type { Option } from '@/modules/character/types/controls';
 import type { LoadStatus } from '@/modules/character/types/loadStatus';
 import type { UseLoadedCharacterOptions } from '@/modules/character/types/loadedCharacter';
+import type { UseVoiceResult } from '@/modules/voice';
 
 export type CharacterModelId = 'brunette' | 'avatarSdk' | 'vroid' | 'mpfb';
 
@@ -39,7 +40,10 @@ export interface UseCharacterInfoResult {
 }
 
 /** Props for the 3D character scene component. */
-export type CharacterProps = UseLoadedCharacterOptions;
+export interface CharacterProps extends UseLoadedCharacterOptions {
+  /** Receives `speak` / `voiceState` once the model is ready; `null` on dispose. */
+  onVoiceReady?: (voice: UseVoiceResult | null) => void;
+}
 
 /** Props for the full character screen layout. */
 export interface CharacterScreenProps {

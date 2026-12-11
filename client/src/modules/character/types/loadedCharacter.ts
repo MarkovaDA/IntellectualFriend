@@ -13,8 +13,9 @@ export interface UseLoadedCharacterOptions {
   onReady?: (character: TalkingCharacter | null) => void;
 }
 
-/** Values returned by `useLoadedCharacter`: scene container and model load state. */
+/** Values returned by `useLoadedCharacter`: scene container, model and load state. */
 export interface UseLoadedCharacterResult {
   containerRef: RefObject<HTMLDivElement | null>;
   loadState: LoadState;
+  character: TalkingCharacter | null;
 }
