@@ -1,8 +1,8 @@
 .preloader {
-  --preloader-accent: #d2c4b0;
-  --preloader-accent-soft: rgb(210 196 176 / 35%);
+  --preloader-accent: var(--color-accent, #d4c4a8);
+  --preloader-accent-soft: rgb(212 196 168 / 35%);
   --preloader-track: rgb(255 255 255 / 10%);
-  --preloader-text: #b8b8c8;
+  --preloader-text: var(--color-muted, #9a9288);
 
   display: inline-flex;
   flex-direction: column;

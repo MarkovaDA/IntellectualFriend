@@ -66,6 +66,7 @@ export function useResizableSidebar({
 
     const clampWidth = (value: number) => {
       const { minWidth: min, maxWidth: max } = limitsRef.current;
+
       return Math.min(max, Math.max(min, value));
     };
 

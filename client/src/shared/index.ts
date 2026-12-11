@@ -2,6 +2,7 @@ export {
   Preloader,
   ProgressPreloader,
 } from '@/shared/preloader';
+
 export type {
   PreloaderProps,
   PreloaderSize,
@@ -17,6 +18,7 @@ export {
   SIDEBAR_MIN_WIDTH,
   useResizableSidebar,
 } from '@/shared/sidebar';
+
 export type {
   ResizableSidebarProps,
   ResizableSidebarState,

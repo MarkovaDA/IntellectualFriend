@@ -1,9 +1,9 @@
 import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
-import { Preloader } from '@/shared';
 import { DEFAULT_CHARACTER_INFO } from '@/modules/character/constants/character';
 import type { CharacterInfoProps } from '@/modules/character/types/character';
 import { LoadStatus } from '@/modules/character/types/loadStatus';
+import { Preloader } from '@/shared';
 
 /**
  * Shows the character's profile: basics always visible, extra details in a pull-down drawer.

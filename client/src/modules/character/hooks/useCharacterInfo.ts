@@ -45,6 +45,7 @@ export function useCharacterInfo(modelId: CharacterModelId): UseCharacterInfoRes
         setStatus(LoadStatus.Error);
         setMessage(getErrorMessage(error));
       },
+
     );
 
     return () => {

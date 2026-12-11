@@ -11,3 +11,4 @@ export function getCharacterInfoById(id: string): CharacterInfo | undefined {
 
   return CHARACTER_INFO_BY_ID[id as CharacterId];
 }
+

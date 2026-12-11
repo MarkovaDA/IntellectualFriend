@@ -1,13 +1,13 @@
+import {
+  DEFAULT_GESTURE_OPTIONS,
+  DEFAULT_MOOD_OPTIONS,
+} from '@/modules/character/constants/controls';
 import type {
   AvatarOptions,
   CameraView,
   Mood,
   TalkingCharacterOptions,
 } from '@/modules/character/lib/talkingCharacter';
-import {
-  DEFAULT_GESTURE_OPTIONS,
-  DEFAULT_MOOD_OPTIONS,
-} from '@/modules/character/constants/controls';
 import type { CharacterInfo, CharacterModelId } from '@/modules/character/types/character';
 import { LoadStatus, type LoadState } from '@/modules/character/types/loadStatus';
 

@@ -1,8 +1,45 @@
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Manrope', sans-serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
+
+  --text-xs: 0.6875rem; /* 11px — labels */
+  --text-sm: 0.78125rem; /* 12.5px — buttons, chips */
+  --text-md: 0.875rem; /* 14px — body */
+  --text-lg: 1.25rem; /* 20px — character name */
+  --text-xl: 0.8125rem; /* 13px — product title */
+  --leading-tight: 1.2;
+  --leading-body: 1.45;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --color-bg: #121110;
+  --color-text: #f0ebe3;
+  --color-text-soft: #d5cfc4;
+  --color-muted: #9a9288;
+  --color-accent: #d4c4a8;
+  --color-accent-ink: #1a1712;
+  --color-panel: #1b1916;
+  --color-panel-elevated: #221f1b;
+  --color-surface: #2a2621;
+  --color-surface-hover: #35302a;
+  --color-border: #3d3830;
+  --color-border-soft: #2c2924;
+  --color-danger: #e8a0a0;
+  --color-handle: #1a1815;
+
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: var(--leading-body);
   color-scheme: dark;
-  color: #e8e8e8;
-  background-color: #16161a;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {

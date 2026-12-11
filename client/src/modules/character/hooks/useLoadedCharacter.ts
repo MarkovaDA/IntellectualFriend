@@ -76,7 +76,10 @@ export function useLoadedCharacter({
             return;
           }
 
-          setLoadState({ status: LoadStatus.Error, message: getErrorMessage(error) });
+          setLoadState({
+            status: LoadStatus.Error,
+            message: getErrorMessage(error),
+          });
         },
       );
 
