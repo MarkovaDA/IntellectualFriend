@@ -6,12 +6,11 @@ import {
   SCENE_OPTIONS,
 } from '@/modules/character/constants/character';
 import { TalkingCharacter } from '@/modules/character/lib/talkingCharacter';
-import { LoadStatus } from '@/modules/character/types/character';
+import { LoadStatus, type LoadState } from '@/modules/character/types/loadStatus';
 import type {
-  LoadState,
-  UseTalkingCharacterOptions,
-  UseTalkingCharacterResult,
-} from '@/modules/character/types/character';
+  UseLoadedCharacterOptions,
+  UseLoadedCharacterResult,
+} from '@/modules/character/types/loadedCharacter';
 import { getErrorMessage } from '@/modules/character/utils/getErrorMessage';
 
 /**
@@ -28,14 +27,14 @@ import { getErrorMessage } from '@/modules/character/utils/getErrorMessage';
  * @returns `containerRef` to attach to the scene container, and the model `loadState`.
  *
  * @example
- * const { containerRef, loadState } = useTalkingCharacter({ avatar, onReady: setCharacter });
+ * const { containerRef, loadState } = useLoadedCharacter({ avatar, onReady: setCharacter });
  * return <div ref={containerRef} />;
  */
-export function useTalkingCharacter({
+export function useLoadedCharacter({
   avatar,
   cameraView = DEFAULT_CAMERA_VIEW,
   onReady,
-}: UseTalkingCharacterOptions): UseTalkingCharacterResult {
+}: UseLoadedCharacterOptions): UseLoadedCharacterResult {
   const containerRef = useRef<HTMLDivElement>(null);
   const initialCameraViewRef = useRef(cameraView);
   const [loadState, setLoadState] = useState<LoadState>(INITIAL_LOAD_STATE);

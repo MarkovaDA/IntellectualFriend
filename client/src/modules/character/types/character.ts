@@ -1,55 +1,47 @@
-import type { RefObject } from 'react';
-import type {
-  AvatarOptions,
-  CameraView,
-  TalkingCharacter,
-} from '@/modules/character/lib/talkingCharacter';
+import type { Gesture, Mood } from '@/modules/character/lib/talkingCharacter';
+import type { Option } from '@/modules/character/types/controls';
+import type { LoadStatus } from '@/modules/character/types/loadStatus';
+import type { UseLoadedCharacterOptions } from '@/modules/character/types/loadedCharacter';
 
-export type CharacterModelId = 'brunette' | 'avaturn' | 'avatarSdk' | 'vroid' | 'mpfb';
+export type CharacterModelId = 'brunette' | 'avatarSdk' | 'vroid' | 'mpfb';
 
-export enum LoadStatus {
-  Loading = 'loading',
-  Ready = 'ready',
-  Error = 'error',
+/** Emotion option for the controls panel, loaded with the character profile. */
+export type CharacterEmotion = Option<Mood>;
+
+/** Gesture option for the controls panel, loaded with the character profile. */
+export type CharacterGesture = Option<Gesture>;
+
+/** Profile details shown in the character sidebar and returned by the API. */
+export interface CharacterInfo {
+  name: string;
+  profession: string;
+  city: string;
+  biography: string;
+  habits: string[];
+  hobbies: string[];
+  interests: string[];
+  emotions: CharacterEmotion[];
+  gestures: CharacterGesture[];
 }
 
-export interface LoadingState {
-  status: LoadStatus.Loading;
-  progress: number;
+/** Props for the `CharacterInfo` sidebar card. */
+export interface CharacterInfoProps {
+  info?: CharacterInfo;
+  status?: LoadStatus;
+  errorMessage?: string;
 }
 
-export interface ReadyState {
-  status: LoadStatus.Ready;
+/** Result of `useCharacterInfo`: loaded profile and request status. */
+export interface UseCharacterInfoResult {
+  info: CharacterInfo;
+  status: LoadStatus;
+  message?: string;
 }
 
-export interface ErrorState {
-  status: LoadStatus.Error;
-  message: string;
-}
+/** Props for the 3D character scene component. */
+export type CharacterProps = UseLoadedCharacterOptions;
 
-export type LoadState = LoadingState | ReadyState | ErrorState;
-
-export interface UseTalkingCharacterOptions {
-  avatar: AvatarOptions;
-  cameraView?: CameraView;
-  onReady?: (character: TalkingCharacter | null) => void;
-}
-
-export interface UseTalkingCharacterResult {
-  containerRef: RefObject<HTMLDivElement | null>;
-  loadState: LoadState;
-}
-
-export type CharacterProps = UseTalkingCharacterOptions;
-
-export interface CharacterLoadMessageProps {
-  loadState: LoadState;
-}
-
-export interface CharacterControlsProps {
-  character: TalkingCharacter | null;
-}
-
+/** Props for the full character screen layout. */
 export interface CharacterScreenProps {
   title: string;
 }

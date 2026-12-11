@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import { CharacterLoadMessage } from '@/modules/character/components/CharacterLoadMessage';
-import { useTalkingCharacter } from '@/modules/character/hooks/useTalkingCharacter';
+import { CharacterLoadMessage } from '@/modules/character/components/LoadMessage';
+import { useLoadedCharacter } from '@/modules/character/hooks/useLoadedCharacter';
 import type { CharacterProps } from '@/modules/character/types/character';
 
 /**
@@ -16,7 +16,7 @@ import type { CharacterProps } from '@/modules/character/types/character';
  * <Character avatar={CHARACTER_MODELS.brunette} onReady={setCharacter} />
  */
 export function Character(props: CharacterProps): ReactElement {
-  const { containerRef, loadState } = useTalkingCharacter(props);
+  const { containerRef, loadState } = useLoadedCharacter(props);
 
   return (
     <div className="character">

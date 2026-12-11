@@ -9,7 +9,7 @@ import { CharacterScreen } from '@/modules/character';
 function App(): ReactElement {
   return (
     <main className="app">
-      <CharacterScreen title="Intellectual Friend" />
+      <CharacterScreen title="Твой интеллектуальный друг" />
     </main>
   );
 }

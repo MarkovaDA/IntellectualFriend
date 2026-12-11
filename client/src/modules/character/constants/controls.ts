@@ -4,13 +4,13 @@ import type { Option } from '@/modules/character/types/controls';
 
 export const CHARACTER_MODEL_OPTIONS: Option<CharacterModelId>[] = [
   { id: 'brunette', label: 'Брюнетка' },
-  { id: 'avaturn', label: 'Avaturn' },
-  { id: 'avatarSdk', label: 'AvatarSDK' },
+  { id: 'avatarSdk', label: 'Мужчина' },
   { id: 'vroid', label: 'Аниме' },
   { id: 'mpfb', label: 'MakeHuman' },
 ];
 
-export const MOOD_OPTIONS: Option<Mood>[] = [
+/** Fallback emotions used before the first successful character profile load. */
+export const DEFAULT_MOOD_OPTIONS: Option<Mood>[] = [
   { id: 'neutral', label: 'Спокойствие' },
   { id: 'happy', label: 'Радость' },
   { id: 'sad', label: 'Грусть' },
@@ -19,7 +19,8 @@ export const MOOD_OPTIONS: Option<Mood>[] = [
   { id: 'love', label: 'Нежность' },
 ];
 
-export const GESTURE_OPTIONS: Option<Gesture>[] = [
+/** Fallback gestures used before the first successful character profile load. */
+export const DEFAULT_GESTURE_OPTIONS: Option<Gesture>[] = [
   { id: 'handup', label: 'Помахать' },
   { id: 'thumbup', label: 'Класс' },
   { id: 'shrug', label: 'Пожать плечами' },

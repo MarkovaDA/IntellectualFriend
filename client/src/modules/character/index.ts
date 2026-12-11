@@ -1,1 +1,1 @@
-export { CharacterScreen } from '@/modules/character/components/CharacterScreen';
+export { CharacterScreen } from '@/modules/character/components/Screen';

@@ -1,12 +1,13 @@
 import type { ReactElement } from 'react';
-import { LoadStatus } from '@/modules/character/types/character';
-import type { CharacterLoadMessageProps } from '@/modules/character/types/character';
+import { ProgressPreloader } from '@/shared';
+import { LoadStatus } from '@/modules/character/types/loadStatus';
+import type { CharacterLoadMessageProps } from '@/modules/character/types/loadStatus';
 
 /**
  * Shows the model loading progress or the loading error.
  *
  * @param props.loadState - Current model load state.
- * @returns A status message while loading, an alert on error, and nothing once ready.
+ * @returns A status overlay while loading, an alert on error, and nothing once ready.
  *
  * @example
  * <CharacterLoadMessage loadState={loadState} />
@@ -17,16 +18,18 @@ export function CharacterLoadMessage({
   switch (loadState.status) {
     case LoadStatus.Loading:
       return (
-        <p className="character__message" role="status">
-          Загрузка модели… {loadState.progress}%
-        </p>
+        <div className="preloader-overlay">
+          <ProgressPreloader progress={loadState.progress} label="Загрузка модели…" />
+        </div>
       );
 
     case LoadStatus.Error:
       return (
-        <p className="character__message character__message--error" role="alert">
-          Не удалось загрузить модель: {loadState.message}
-        </p>
+        <div className="preloader-overlay preloader-overlay--error" role="alert">
+          <p className="preloader-overlay__error">
+            Не удалось загрузить модель: {loadState.message}
+          </p>
+        </div>
       );
 
     case LoadStatus.Ready:

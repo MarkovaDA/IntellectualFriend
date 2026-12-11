@@ -1,0 +1,117 @@
+.sidebar {
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+  z-index: 2;
+}
+
+.sidebar__toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  margin: 0;
+  padding: 0;
+  color: #b8b8c8;
+  background: #1a1a20;
+  border: 0;
+  border-left: 1px solid #2c2c36;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  z-index: 5;
+}
+
+/* Wider invisible hit area so the edge is easy to grab. */
+.sidebar__toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
+}
+
+.sidebar__arrow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 56px;
+  font-size: 12px;
+  line-height: 1;
+  color: #d2c4b0;
+  background: #2a2a33;
+  border: 1px solid #3a3a46;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 25%);
+}
+
+.sidebar__toggle:hover,
+.sidebar__toggle:focus-visible {
+  color: #e8e8e8;
+  background: #22222a;
+  outline: none;
+}
+
+.sidebar__toggle:hover .sidebar__arrow,
+.sidebar__toggle:focus-visible .sidebar__arrow {
+  border-color: #d2c4b0;
+}
+
+.sidebar--dragging {
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.sidebar--dragging .sidebar__toggle {
+  background: #22222a;
+}
+
+.sidebar--dragging .sidebar__arrow {
+  border-color: #d2c4b0;
+  background: #34343f;
+}
+
+.sidebar__panel {
+  overflow: hidden;
+  background: #1d1d23;
+  border-left: 1px solid #2c2c36;
+  transition: none;
+}
+
+.sidebar:not(.sidebar--dragging) .sidebar__panel {
+  transition: width 0.2s ease;
+}
+
+.sidebar__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__panel {
+    transition: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .sidebar--open .sidebar__panel {
+    box-shadow: -12px 0 32px rgb(0 0 0 / 35%);
+  }
+}

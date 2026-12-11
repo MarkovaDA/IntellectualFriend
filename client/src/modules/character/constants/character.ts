@@ -4,8 +4,12 @@ import type {
   Mood,
   TalkingCharacterOptions,
 } from '@/modules/character/lib/talkingCharacter';
-import { LoadStatus } from '@/modules/character/types/character';
-import type { CharacterModelId, LoadState } from '@/modules/character/types/character';
+import {
+  DEFAULT_GESTURE_OPTIONS,
+  DEFAULT_MOOD_OPTIONS,
+} from '@/modules/character/constants/controls';
+import type { CharacterInfo, CharacterModelId } from '@/modules/character/types/character';
+import { LoadStatus, type LoadState } from '@/modules/character/types/loadStatus';
 
 export const DEFAULT_CAMERA_VIEW: CameraView = 'full';
 
@@ -30,19 +34,6 @@ export const CHARACTER_MODELS: Record<CharacterModelId, AvatarOptions> = {
   brunette: {
     url: '/avatars/brunette.glb',
     body: 'F',
-  },
-  avaturn: {
-    url: '/avatars/avaturn.glb',
-    body: 'F',
-    retarget: {
-      Hips: { y: 0.03 },
-      Spine: { y: 0.02 },
-      Spine1: { y: 0.02, z: 0.01 },
-      LeftShoulder: { rx: -0.5 },
-      RightShoulder: { rx: -0.5 },
-      scaleToHipsLevel: 1.0,
-    },
-    baseline: { headRotateX: -0.05, eyeBlinkLeft: 0.15, eyeBlinkRight: 0.15 },
   },
   avatarSdk: {
     url: '/avatars/avatarsdk.glb',
@@ -73,4 +64,21 @@ export const CHARACTER_MODELS: Record<CharacterModelId, AvatarOptions> = {
 export const INITIAL_LOAD_STATE: LoadState = {
   status: LoadStatus.Loading,
   progress: 0,
+};
+
+export const DEFAULT_CHARACTER_INFO: CharacterInfo = {
+  name: 'Anna',
+  profession: 'Писательница',
+  city: 'Sydney',
+  biography:
+    'Анна пишет романы у океана и собирает истории случайных встреч. Переехала в Сидней за тишиной и длинными прогулками у воды.',
+  habits: [
+    'Утренний кофе до рассвета',
+    'Заметки в бумажном блокноте',
+    'Вечерняя прогулка по набережной',
+  ],
+  hobbies: ['Литература', 'Фотография', 'Плавание'],
+  interests: ['Современная проза', 'Психология персонажей', 'Путешествия вдоль побережья'],
+  emotions: DEFAULT_MOOD_OPTIONS,
+  gestures: DEFAULT_GESTURE_OPTIONS,
 };

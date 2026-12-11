@@ -15,7 +15,7 @@ import type { OptionGroupProps } from '@/modules/character/types/controls';
  * @returns A section with the heading and the buttons.
  *
  * @example
- * <OptionGroup title="Эмоция" options={MOOD_OPTIONS} selected={mood} onSelect={changeMood} />
+ * <OptionGroup title="Эмоция" options={emotions} selected={mood} onSelect={changeMood} />
  */
 export function OptionGroup<T extends string>({
   title,
