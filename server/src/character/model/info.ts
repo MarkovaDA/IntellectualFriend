@@ -40,6 +40,8 @@ export interface CharacterInfo {
   profession: string;
   city: string;
   biography: string;
+  /** Optional English intro for alternate TTS engines; Azure uses `biography`. */
+  speechText: string;
   habits: string[];
   hobbies: string[];
   interests: string[];

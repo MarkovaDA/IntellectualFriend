@@ -18,6 +18,11 @@ export interface CharacterInfo {
   profession: string;
   city: string;
   biography: string;
+  /**
+   * Optional English self-introduction (legacy / alternate engines).
+   * Azure Russian TTS uses `biography`.
+   */
+  speechText: string;
   habits: string[];
   hobbies: string[];
   interests: string[];

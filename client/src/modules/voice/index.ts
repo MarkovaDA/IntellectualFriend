@@ -9,4 +9,4 @@ export type {
   VoiceState,
   VoiceStatusMessageProps,
 } from '@/modules/voice/types/voice';
-export type { SpeakAudioData, VoiceCharacter } from '@/modules/voice/types/speaker';
+export type { VoiceCharacter } from '@/modules/voice/types/speaker';

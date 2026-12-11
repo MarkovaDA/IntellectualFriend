@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { Character } from '@/modules/character/components/Character';
 import { CharacterControls } from '@/modules/character/components/Controls';
@@ -12,7 +12,6 @@ import { CHARACTER_MODEL_OPTIONS } from '@/modules/character/constants/controls'
 import { useCharacterInfo } from '@/modules/character/hooks/useCharacterInfo';
 import type { TalkingCharacter } from '@/modules/character/lib/talkingCharacter';
 import type { CharacterModelId, CharacterScreenProps } from '@/modules/character/types/character';
-import { LoadStatus } from '@/modules/character/types/loadStatus';
 import { INITIAL_VOICE_STATE, SpeechForm, type UseVoiceResult } from '@/modules/voice';
 import {
   ResizableSidebar,
@@ -26,7 +25,7 @@ import '@/modules/character/styles/character.css';
  * hero info, speech, the model picker and the controls.
  *
  * Keeps the loaded character so the sidebar can drive it. Switching the model
- * remounts the scene and the controls, so their state starts fresh for the new character.
+ * remounts the scene and replaces the profile/speech block for the new character.
  * Character details, emotions and gestures are loaded from the server for the selected model.
  *
  * @param props.title - Heading shown at the top of the sidebar.
@@ -45,7 +44,6 @@ export function CharacterScreen({ title }: CharacterScreenProps): ReactElement {
     isOpen: true,
   });
   const { info, status, message } = useCharacterInfo(modelId);
-  const toldAboutSelfForModelRef = useRef<CharacterModelId | null>(null);
 
   const screenClassName = [
     'character-screen',
@@ -58,22 +56,16 @@ export function CharacterScreen({ title }: CharacterScreenProps): ReactElement {
   const speak = voice?.speak ?? (async () => undefined);
   const voiceState = voice?.voiceState ?? INITIAL_VOICE_STATE;
 
-  useEffect(() => {
-    const biography = info.biography.trim();
-
-    if (
-      !character ||
-      !voice ||
-      status !== LoadStatus.Ready ||
-      biography === '' ||
-      toldAboutSelfForModelRef.current === modelId
-    ) {
+  function handleSelectModel(nextModelId: CharacterModelId) {
+    if (nextModelId === modelId) {
       return;
     }
 
-    toldAboutSelfForModelRef.current = modelId;
-    void speak(biography);
-  }, [character, voice, status, info.biography, modelId, speak]);
+    // Drop the previous character/voice so the sidebar replaces one block with another.
+    setCharacter(null);
+    setVoice(null);
+    setModelId(nextModelId);
+  }
 
   return (
     <div className={screenClassName}>
@@ -86,26 +78,27 @@ export function CharacterScreen({ title }: CharacterScreenProps): ReactElement {
 
       <ResizableSidebar onStateChange={setSidebarState}>
         <h1 className="character-screen__title">{title}</h1>
-        <CharacterInfo info={info} status={status} errorMessage={message} />
-        <SpeechForm
-          key={modelId}
-          character={character}
-          speak={speak}
-          voiceState={voiceState}
-          defaultText={info.biography}
-        />
+
+        <div key={modelId} className="character-screen__model-panel">
+          <CharacterInfo info={info} status={status} errorMessage={message} />
+          <SpeechForm
+            character={character}
+            speak={speak}
+            voiceState={voiceState}
+            defaultText={info.biography}
+          />
+          <CharacterControls
+            character={character}
+            emotions={info.emotions}
+            gestures={info.gestures}
+          />
+        </div>
+
         <OptionGroup
           title="Модель"
           options={CHARACTER_MODEL_OPTIONS}
           selected={modelId}
-          onSelect={setModelId}
-        />
-
-        <CharacterControls
-          key={modelId}
-          character={character}
-          emotions={info.emotions}
-          gestures={info.gestures}
+          onSelect={handleSelectModel}
         />
       </ResizableSidebar>
     </div>

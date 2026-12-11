@@ -7,7 +7,7 @@ import { useVoice } from '@/modules/voice';
 
 /**
  * Renders the 3D talking character scene with a loading or error message over it.
- * Wires HeadTTS via `useVoice` so the loaded model can speak.
+ * Wires Web Speech via `useVoice` so the loaded model can speak (audio only).
  *
  * @param props.avatar - Model URL and its body, head and bone settings.
  * @param props.cameraView - Initial camera framing.

@@ -1,7 +1,4 @@
-import {
-  DEFAULT_GESTURE_OPTIONS,
-  DEFAULT_MOOD_OPTIONS,
-} from '@/modules/character/constants/controls';
+import { getCharacterInfoById } from '@/modules/character/constants/characterInfo';
 import type {
   AvatarOptions,
   CameraView,
@@ -66,19 +63,6 @@ export const INITIAL_LOAD_STATE: LoadState = {
   progress: 0,
 };
 
-export const DEFAULT_CHARACTER_INFO: CharacterInfo = {
-  name: 'Anna',
-  profession: 'Писательница',
-  city: 'Sydney',
-  biography:
-    'Анна пишет романы у океана и собирает истории случайных встреч. Переехала в Сидней за тишиной и длинными прогулками у воды.',
-  habits: [
-    'Утренний кофе до рассвета',
-    'Заметки в бумажном блокноте',
-    'Вечерняя прогулка по набережной',
-  ],
-  hobbies: ['Литература', 'Фотография', 'Плавание'],
-  interests: ['Современная проза', 'Психология персонажей', 'Путешествия вдоль побережья'],
-  emotions: DEFAULT_MOOD_OPTIONS,
-  gestures: DEFAULT_GESTURE_OPTIONS,
-};
+export const DEFAULT_CHARACTER_INFO: CharacterInfo = getCharacterInfoById(
+  DEFAULT_CHARACTER_MODEL_ID,
+);

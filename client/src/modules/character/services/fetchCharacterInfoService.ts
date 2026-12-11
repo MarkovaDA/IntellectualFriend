@@ -82,6 +82,7 @@ export class FetchCharacterInfoService {
       profession: data.profession,
       city: data.city,
       biography: data.biography,
+      speechText: data.speechText,
       habits: data.habits,
       hobbies: data.hobbies,
       interests: data.interests,
@@ -106,6 +107,7 @@ function isCharacterInfo(value: unknown): value is CharacterInfo {
     typeof candidate.profession === 'string' &&
     typeof candidate.city === 'string' &&
     typeof candidate.biography === 'string' &&
+    typeof candidate.speechText === 'string' &&
     isStringArray(candidate.habits) &&
     isStringArray(candidate.hobbies) &&
     isStringArray(candidate.interests) &&

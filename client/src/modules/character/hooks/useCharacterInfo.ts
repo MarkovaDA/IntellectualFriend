@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DEFAULT_CHARACTER_INFO } from '@/modules/character/constants/character';
+import { getCharacterInfoById } from '@/modules/character/constants/characterInfo';
 import { fetchCharacterInfoService } from '@/modules/character/services/fetchCharacterInfoService';
 import type {
   CharacterInfo,
@@ -10,10 +10,10 @@ import { LoadStatus } from '@/modules/character/types/loadStatus';
 import { getErrorMessage } from '@/modules/character/utils/getErrorMessage';
 
 /**
- * Loads sidebar character details from the server for the selected model.
+ * Loads sidebar character details for the selected model.
  *
- * Keeps the last successful `info` while a new request is in flight, so the
- * sidebar does not flash empty on model switch.
+ * Switches the local profile immediately on model change, then tries to refresh from the API.
+ * If the server is unavailable, the local profile for that model stays on screen.
  *
  * @param modelId - Selected character model id.
  * @returns Current `info` and request `status` / error `message`.
@@ -22,13 +22,15 @@ import { getErrorMessage } from '@/modules/character/utils/getErrorMessage';
  * const { info, status } = useCharacterInfo(modelId);
  */
 export function useCharacterInfo(modelId: CharacterModelId): UseCharacterInfoResult {
-  const [info, setInfo] = useState<CharacterInfo>(DEFAULT_CHARACTER_INFO);
+  const [info, setInfo] = useState<CharacterInfo>(() => getCharacterInfoById(modelId));
   const [status, setStatus] = useState<LoadStatus>(LoadStatus.Loading);
   const [message, setMessage] = useState<string | undefined>();
 
   useEffect(() => {
     const controller = new AbortController();
+    const localInfo = getCharacterInfoById(modelId);
 
+    setInfo(localInfo);
     setStatus(LoadStatus.Loading);
     setMessage(undefined);
 
@@ -42,10 +44,11 @@ export function useCharacterInfo(modelId: CharacterModelId): UseCharacterInfoRes
           return;
         }
 
+        // Keep the local profile for this model so the hero info still switches.
+        setInfo(localInfo);
         setStatus(LoadStatus.Error);
         setMessage(getErrorMessage(error));
       },
-
     );
 
     return () => {

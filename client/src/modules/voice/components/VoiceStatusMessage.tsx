@@ -3,7 +3,7 @@ import { VoiceStatus } from '@/modules/voice/types/voice';
 import type { VoiceStatusMessageProps } from '@/modules/voice/types/voice';
 
 /**
- * Shows what the voice is doing: waiting, downloading the model, synthesizing or failing.
+ * Shows what the voice is doing: waiting, synthesizing or failing.
  *
  * @param props.voiceState - Current voice state.
  * @returns A hint, a status message, an alert, or nothing once the voice is ready.
@@ -16,21 +16,21 @@ export function VoiceStatusMessage({ voiceState }: VoiceStatusMessageProps): Rea
     case VoiceStatus.Idle:
       return (
         <p className="speech-form__message">
-          При первом запуске скачается голосовая модель, это может занять пару минут.
+          Озвучка через системный голос Windows (Web Speech API), без сервера.
         </p>
       );
 
     case VoiceStatus.Loading:
       return (
         <p className="speech-form__message" role="status">
-          Загрузка голоса… {voiceState.progress}%
+          Подготовка голоса… {voiceState.progress}%
         </p>
       );
 
     case VoiceStatus.Synthesizing:
       return (
         <p className="speech-form__message" role="status">
-          Синтез речи…
+          Говорит…
         </p>
       );
 

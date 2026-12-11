@@ -5,6 +5,7 @@
     "profession": "Писательница",
     "city": "Sydney",
     "biography": "Анна пишет романы у океана и собирает истории случайных встреч. Переехала в Сидней за тишиной и длинными прогулками у воды.",
+    "speechText": "Hi! I'm Anna, a writer living in Sydney. I write novels by the ocean and collect stories from chance encounters. I moved here for the quiet and for long walks along the water. In the mornings I drink coffee before sunrise, keep notes in a paper notebook, and take evening walks on the promenade. I love literature, photography, and swimming, and I'm always curious about modern prose, the psychology of characters, and travel along the coast.",
     "habits": [
       "Утренний кофе до рассвета",
       "Заметки в бумажном блокноте",
@@ -33,6 +34,7 @@
     "profession": "Инженер",
     "city": "Melbourne",
     "biography": "Маркус проектирует устойчивые городские системы и любит разбирать сложные задачи до простых деталей. Живёт в Мельбурне между офисом и мастерской.",
+    "speechText": "Hello! I'm Marcus, an engineer from Melbourne. I design sustainable city systems and love breaking hard problems into simple pieces. I spend my days between the office and my workshop. I plan tomorrow the night before, fix small things with my own hands, and prefer a bike to a car. My hobbies are cycling, electronics, and board strategy games, and I care about smart cities, renewable energy, and three-D modeling.",
     "habits": [
       "План дня с вечера",
       "Ремонт мелочей своими руками",
@@ -62,6 +64,7 @@
     "profession": "Иллюстратор",
     "city": "Tokyo",
     "biography": "Юки рисует персонажей для игр и манги, вдохновляясь ночным Токио и старыми районами. Часто работает под музыку до поздней ночи.",
+    "speechText": "Hi there! I'm Yuki, an illustrator in Tokyo. I draw characters for games and manga, inspired by the night city and old neighborhoods. I often work late with music playing. I sketch on the train, collect colorful markers, and stay up for long tablet sessions. I love anime, street sketching, and cosplay, and I'm into character design, color palettes, and indie games.",
     "habits": [
       "Скетч в метро",
       "Коллекция цветных маркеров",
@@ -91,6 +94,7 @@
     "profession": "Преподаватель",
     "city": "Berlin",
     "biography": "Елена преподаёт гуманитарные дисциплины и помогает студентам находить свой голос. В Берлине ценит музеи, дворы и спокойные утренние рынки.",
+    "speechText": "Hello! I'm Elena, a teacher in Berlin. I teach the humanities and help students find their own voice. Here I love museums, quiet courtyards, and calm morning markets. I read before sleep, keep breakfast free of my phone, and take Sunday walks through the neighborhoods. My hobbies are museums, balcony gardening, and choir, and I care about education, art history, and city culture.",
     "habits": [
       "Чтение перед сном",
       "Завтрак без телефона",

@@ -56,6 +56,7 @@ export function SpeechForm({
       <textarea
         id={textId}
         className="speech-form__input"
+        lang="ru"
         rows={5}
         value={text}
         onChange={(event) => setText(event.target.value)}
