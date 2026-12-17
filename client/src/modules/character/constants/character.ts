@@ -27,13 +27,16 @@ export const AVATAR_OPTIONS: Omit<AvatarOptions, 'url'> = {
 export const DEFAULT_CHARACTER_MODEL_ID: CharacterModelId = 'brunette';
 
 // Head, eyelid and bone adjustments are taken from the TalkingHead demo config (siteconfig.js).
+const avatarUrl = (fileName: string): string =>
+  `${import.meta.env.BASE_URL}avatars/${fileName}`;
+
 export const CHARACTER_MODELS: Record<CharacterModelId, AvatarOptions> = {
   brunette: {
-    url: '/avatars/brunette.glb',
+    url: avatarUrl('brunette.glb'),
     body: 'F',
   },
   avatarSdk: {
-    url: '/avatars/avatarsdk.glb',
+    url: avatarUrl('avatarsdk.glb'),
     body: 'M',
     retarget: {
       Neck: { z: -0.01, rx: -0.15 },
@@ -47,12 +50,12 @@ export const CHARACTER_MODELS: Record<CharacterModelId, AvatarOptions> = {
     baseline: { headRotateX: -0.04, eyeBlinkLeft: 0.05, eyeBlinkRight: 0.05 },
   },
   vroid: {
-    url: '/avatars/vroid.glb',
+    url: avatarUrl('vroid.glb'),
     body: 'F',
     baseline: { headRotateX: -0.1, eyeBlinkLeft: 0.05, eyeBlinkRight: 0.05 },
   },
   mpfb: {
-    url: '/avatars/mpfb.glb',
+    url: avatarUrl('mpfb.glb'),
     body: 'F',
     baseline: { headRotateX: -0.01, eyeBlinkLeft: 0.05, eyeBlinkRight: 0.05 },
   },

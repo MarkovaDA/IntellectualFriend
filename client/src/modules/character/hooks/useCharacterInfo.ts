@@ -7,7 +7,6 @@ import type {
   UseCharacterInfoResult,
 } from '@/modules/character/types/character';
 import { LoadStatus } from '@/modules/character/types/loadStatus';
-import { getErrorMessage } from '@/modules/character/utils/getErrorMessage';
 
 /**
  * Loads sidebar character details for the selected model.
@@ -44,10 +43,10 @@ export function useCharacterInfo(modelId: CharacterModelId): UseCharacterInfoRes
           return;
         }
 
-        // Keep the local profile for this model so the hero info still switches.
+        // Keep the local profile when the API is unavailable (e.g. GitHub Pages).
         setInfo(localInfo);
-        setStatus(LoadStatus.Error);
-        setMessage(getErrorMessage(error));
+        setStatus(LoadStatus.Ready);
+        setMessage(undefined);
       },
     );
 
